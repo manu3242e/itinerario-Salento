@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Puglia On The Road 2026</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome per le icone -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            light: '#e0f2fe',
+                            DEFAULT: '#0284c7',
+                            dark: '#075985',
+                        },
+                        accent: '#f59e0b'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { 
+            background-color: #f1f5f9; 
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Effetto sfocato per menu e pannelli */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .hero-bg {
+            background-image: linear-gradient(to bottom, rgba(2, 132, 199, 0.4), rgba(7, 89, 133, 0.9)), url('https://images.unsplash.com/photo-1533604100650-7d727b10da2f?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        /* Nasconde la scrollbar del menu mantenendo la funzionalità */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Animazione entrata */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.6s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased pb-24">
+
+    <!-- Hero Section con Countdown -->
+    <header class="hero-bg text-white pt-20 pb-16 px-6 shadow-2xl relative">
+        <div class="max-w-4xl mx-auto text-center relative z-10 animate-fade-up">
+            <span class="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-white/20 text-sm font-semibold tracking-widest mb-6 border border-white/40 backdrop-blur-md uppercase shadow-lg">
+                <i class="fa-solid fa-plane"></i> 17 - 22 Agosto 2026
+            </span>
+            <h1 class="text-5xl md:text-7xl font-serif font-bold mb-4 drop-shadow-lg leading-tight">
+                Salento <br><span class="text-accent italic">&</span> Dintorni
+            </h1>
+            <p class="text-lg text-sky-100 font-light max-w-xl mx-auto mb-8 drop-shadow">
+                Il tuo itinerario interattivo. Spiagge di giorno, borghi magici di notte.
+            </p>
+
+            <!-- Widget Countdown -->
+            <div class="glass rounded-3xl p-4 md:p-6 inline-block shadow-2xl mx-auto w-full max-w-lg border-white/20">
+                <p class="text-brand-dark font-bold text-sm uppercase tracking-wider mb-3 text-center">Tempo alla partenza</p>
+                <div class="flex justify-center gap-3 md:gap-6" id="countdown">
+                    <div class="flex flex-col items-center w-16 md:w-20">
+                        <span id="cd-days" class="text-3xl md:text-4xl font-bold text-brand-dark">00</span>
+                        <span class="text-xs text-slate-600 font-semibold uppercase">Giorni</span>
+                    </div>
+                    <div class="text-2xl font-bold text-brand-dark/50 mt-1">:</div>
+                    <div class="flex flex-col items-center w-16 md:w-20">
+                        <span id="cd-hours" class="text-3xl md:text-4xl font-bold text-brand-dark">00</span>
+                        <span class="text-xs text-slate-600 font-semibold uppercase">Ore</span>
+                    </div>
+                    <div class="text-2xl font-bold text-brand-dark/50 mt-1">:</div>
+                    <div class="flex flex-col items-center w-16 md:w-20">
+                        <span id="cd-mins" class="text-3xl md:text-4xl font-bold text-brand-dark">00</span>
+                        <span class="text-xs text-slate-600 font-semibold uppercase">Min</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigazione Giorni (Sticky) -->
+    <nav class="sticky top-0 z-50 glass shadow-sm border-b border-white border-opacity-50">
+        <div class="max-w-4xl mx-auto px-4 py-3">
+            <ul class="flex overflow-x-auto gap-3 no-scrollbar snap-x pb-1">
+                <li class="snap-start shrink-0"><a href="#giorno1" class="block px-4 py-2 rounded-full bg-white text-brand-dark font-semibold shadow-sm text-sm hover:bg-brand-light transition active:scale-95 border border-slate-100">Giorno 1</a></li>
+                <li class="snap-start shrink-0"><a href="#giorno2" class="block px-4 py-2 rounded-full bg-white text-brand-dark font-semibold shadow-sm text-sm hover:bg-brand-light transition active:scale-95 border border-slate-100">Giorno 2</a></li>
+                <li class="snap-start shrink-0"><a href="#giorno3" class="block px-4 py-2 rounded-full bg-white text-brand-dark font-semibold shadow-sm text-sm hover:bg-brand-light transition active:scale-95 border border-slate-100">Giorno 3 <i class="fa-solid fa-clock text-red-500 ml-1"></i></a></li>
+                <li class="snap-start shrink-0"><a href="#giorno4" class="block px-4 py-2 rounded-full bg-white text-brand-dark font-semibold shadow-sm text-sm hover:bg-brand-light transition active:scale-95 border border-slate-100">Giorno 4 <i class="fa-solid fa-clock text-red-500 ml-1"></i></a></li>
+                <li class="snap-start shrink-0"><a href="#giorno5" class="block px-4 py-2 rounded-full bg-white text-brand-dark font-semibold shadow-sm text-sm hover:bg-brand-light transition active:scale-95 border border-slate-100">Giorno 5</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Contenitore Itinerario -->
+    <main class="max-w-4xl mx-auto px-4 mt-8 space-y-10">
+
+        <!-- Giorno 1 -->
+        <article id="giorno1" class="bg-white rounded-3xl shadow-xl shadow-slate-200/50 overflow-hidden border border-slate-100 scroll-mt-24">
+            <div class="bg-slate-50 border-b border-slate-100 px-6 py-4 flex justify-between items-center">
+                <h2 class="text-2xl font-serif font-bold text-slate-800">
+                    Giorno 1 <span class="text-base font-sans font-normal text-slate-500 ml-2">| 17 Agosto</span>
+                </h2>
+            </div>
+            <div class="grid md:grid-cols-2">
+                <!-- Mattina -->
+                <div class="p-6 md:border-r border-slate-100 bg-gradient-to-b from-white to-sky-50/30">
+                    <div class="flex items-center text-accent mb-4">
+                        <div class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center mr-3 shadow-inner">
+                            <i class="fa-solid fa-sun text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-xl text-slate-800">Mattina in Spiaggia</h3>
+                    </div>
+                    <div class="mb-5 flex justify-between items-start">
+                        <div>
+                            <span class="text-[10px] uppercase font-extrabold tracking-widest text-brand block mb-1">Destinazione</span>
+                            <p class="text-xl font-bold text-slate-900">Torre San Giovanni</p>
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Torre+San+Giovanni+Lidi" target="_blank" class="w-10 h-10 bg-brand-light text-brand rounded-full flex items-center justify-center hover:bg-brand hover:text-white transition shadow-sm active:scale-90">
+                            <i class="fa-solid fa-location-arrow"></i>
+                        </a>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex gap-4">
+                        <i class="fa-solid fa-square-parking text-2xl text-slate-400"></i>
+                        <div>
+                            <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1">Dove Parcheggiare</span>
+                            <p class="text-sm text-slate-700 leading-snug">Grandi parcheggi sterrati dei lidi. <span class="font-bold text-emerald-600 bg-emerald-50 px-1 rounded">Facile anche a mezzogiorno</span>.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Sera -->
+                <div class="p-6 bg-gradient-to-b from-white to-indigo-50/30">
+                    <div class="flex items-center text-indigo-800 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center mr-3 shadow-inner">
+                            <i class="fa-solid fa-moon text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-xl text-slate-800">Sera nel Borgo</h3>
+                    </div>
+                    <div class="mb-5 flex justify-between items-start">
+                        <div>
+                            <span class="text-[10px] uppercase font-extrabold tracking-widest text-indigo-600 block mb-1">Destinazione</span>
+                            <p class="text-xl font-bold text-slate-900">Castro Superiore</p>
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Castro+Superiore" target="_blank" class="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-full flex items-center justify-center hover:bg-indigo-600 hover:text-white transition shadow-sm active:scale-90">
+                            <i class="fa-solid fa-location-arrow"></i>
+                        </a>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex gap-4">
+                        <i class="fa-solid fa-square-parking text-2xl text-slate-400"></i>
+                        <div>
+                            <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1">Dove Parcheggiare</span>
+                            <p class="text-sm text-slate-700 leading-snug">Sulle strisce blu lungo i viali di accesso prima di entrare nel borgo alto.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Giorno 2 -->
+        <article id="giorno2" class="bg-white rounded-3xl shadow-xl shadow-slate-200/50 overflow-hidden border border-slate-100 scroll-mt-24">
+            <div class="bg-slate-50 border-b border-slate-100 px-6 py-4 flex justify-between items-center">
+                <h2 class="text-2xl font-serif font-bold text-slate-800">
+                    Giorno 2 <span class="text-base font-sans font-normal text-slate-500 ml-2">| 18 Agosto</span>
+                </h2>
+            </div>
+            <div class="grid md:grid-cols-2">
+                <div class="p-6 md:border-r border-slate-100 bg-gradient-to-b from-white to-sky-50/30">
+                    <div class="flex items-center text-accent mb-4">
+                        <div class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center mr-3 shadow-inner">
+                            <i class="fa-solid fa-sun text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-xl text-slate-800">Mattina in Spiaggia</h3>
+                    </div>
+                    <div class="mb-5 flex justify-between items-start">
+                        <div>
+                            <span class="text-[10px] uppercase font-extrabold tracking-widest text-brand block mb-1">Destinazione</span>
+                            <p class="text-xl font-bold text-slate-900">Maldive del Salento (Pescoluse)</p>
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+Pescoluse" target="_blank" class="w-10 h-10 bg-brand-light text-brand rounded-full flex items-center justify-center hover:bg-brand hover:text-white transition shadow-sm active:scale-90">
+                            <i class="fa-solid fa-location-arrow"></i>
+                        </a>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex gap-4">
+                        <i class="fa-solid fa-square-parking text-2xl text-slate-400"></i>
+                        <div>
+                            <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1">Dove Parcheggiare</span>
+                            <p class="text-sm text-slate-700 leading-snug">Sfruttare i grandi parcheggi privati e custoditi subito dietro le dune sabbiose.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 bg-gradient-to-b from-white to-indigo-50/30">
+                    <div class="flex items-center text-indigo-800 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center mr-3 shadow-inner">
+                            <i class="fa-solid fa-moon text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-xl text-slate-800">Sera nel Borgo</h3>
+                    </div>
+                    <div class="mb-5 flex justify-between items-start">
+                        <div>
+                            <span class="text-[10px] uppercase font-extrabold tracking-widest text-indigo-600 block mb-1">Destinazione</span>
+                            <p class="text-xl font-bold text-slate-900">Santa Maria di Leuca</p>
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Santuario+Santa+Maria+di+Leuca" target="_blank" class="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-full flex items-center justify-center hover:bg-indigo-600 hover:text-white transition shadow-sm active:scale-90">
+                            <i class="fa-solid fa-location-arrow"></i>
+                        </a>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex gap-4">
+                        <i class="fa-solid fa-square-parking text-2xl text-slate-400"></i>
+                        <div>
+                            <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1">Dove Parcheggiare</span>
+                            <p class="text-sm text-slate-700 leading-snug">Piazzale del Santuario <span class="font-bold text-emerald-600 bg-emerald-50 px-1 rounded">(Gratis in alto)</span> oppure sul Lungomare a pagamento.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Giorno 3 (ALLERTA ROSSA) -->
+        <article id="giorno3" class="bg-white rounded-3xl shadow-xl shadow-slate-200/50 overflow-hidden border-2 border-red-100 scroll-mt-24 relative">
+            <div class="absolute top-4 right-4 bg-red-500 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md z-10 flex items-center gap-1 animate-pulse">
+                <i class="fa-solid fa-clock"></i> SVEGLIA PRESTO
+            </div>
+            <div class="bg-red-50 border-b border-red-100 px-6 py-4 flex justify-between items-center">
+                <h2 class="text-2xl font-serif font-bold text-slate-800">
+                    Giorno 3 <span class="text-base font-sans font-normal text-slate-500 ml-2">| 19 Agosto</span>
+                </h2>
+            </div>
+            <div class="grid md:grid-cols-2">
+                <div class="p-6 md:border-r border-slate-100 bg-gradient-to-b from-white to-red-50/20">
+                    <div class="flex items-center text-accent mb-4">
+                        <div class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center mr-3 shadow-inner">
+                            <i class="fa-solid fa-sun text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-xl text-slate-800">Mattina in Spiaggia</h3>
+                    </div>
+                    <div class="mb-5 flex justify-between items-start">
+                        <div>
+                            <span class="text-[10px] uppercase font-extrabold tracking-widest text-brand block mb-1">Destinazione</span>
+                            <p class="text-xl font-bold text-slate-900">Marina Serra</p>
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Piscina+Naturale+Marina+Serra" target="_blank" class="w-10 h-10 bg-brand-light text-brand rounded-full flex items-center justify-center hover:bg-brand hover:text-white transition shadow-sm active:scale-90">
+                            <i class="fa-solid fa-location-arrow"></i>
+                        </a>
+                    </div>
+                    <div class="bg-red-50 p-4 rounded-2xl shadow-inner border border-red-200 flex gap-4">
+                        <i class="fa-solid fa-triangle-exclamation text-2xl text-red-500 animate-bounce"></i>
+                        <div>
+                            <span class="text-[10px] uppercase font-bold tracking-wider text-red-600 block mb-1">INFO CRUCIALE</span>
+                            <p class="text-sm text-slate-800 leading-snug">Parcheggio gratis sulle strisce bianche della litoranea. <strong class="text-red-600 block mt-1 bg-white px-2 py-1 rounded inline-block shadow-sm">⚠️ Arrivare entro le 8:15!</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 bg-gradient-to-b from-white to-indigo-50/30">
+                    <div class="flex items-center text-indigo-800 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center mr-3 shadow-inner">
+                            <i class="fa-solid fa-moon text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-xl text-slate-800">Sera nel Borgo</h3>
+                    </div>
+                    <div class="mb-5 flex justify-between items-start">
+                        <div>
+                            <span class="text-[10px] uppercase font-extrabold tracking-widest text-indigo-600 block mb-1">Destinazione</span>
+                            <p class="text-xl font-bold text-slate-900">Galatina</p>
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Centro+Storico+Galatina" target="_blank" class="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-full flex items-center justify-center hover:bg-indigo-600 hover:text-white transition shadow-sm active:scale-90">
+                            <i class="fa-solid fa-location-arrow"></i>
+                        </a>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex gap-4">
+                        <i class="fa-solid fa-square-parking text-2xl text-slate-400"></i>
+                        <div>
+                            <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1">Dove Parcheggiare</span>
+                            <p class="text-sm text-slate-700 leading-snug">Vie e viali che circondano il perimetro esterno del centro storico (Blu o Bianche).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Giorno 4 -->
+        <article id="giorno4" class="bg-white rounded-3xl shadow-xl shadow-slate-200/50 overflow-hidden border border-slate-100 scroll-mt-24 relative">
+             <div class="absolute top-4 right-4 bg-amber-500 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md z-10 flex items-center gap-1">
+                <i class="fa-solid fa-clock"></i> CONSIGLIO ORARIO
+            </div>
+            <div class="bg-slate-50 border-b border-slate-100 px-6 py-4 flex justify-between items-center">
+                <h2 class="text-2xl font-serif font-bold text-slate-800">
+                    Giorno 4 <span class="text-base font-sans font-normal text-slate-500 ml-2">| 20 Agosto</span>
+                </h2>
+            </div>
+            <div class="grid md:grid-cols-2">
+                <div class="p-6 md:border-r border-slate-100 bg-gradient-to-b from-white to-sky-50/30">
+                    <div class="flex items-center text-accent mb-4">
+                        <div class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center mr-3 shadow-inner">
+                            <i class="fa-solid fa-sun text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-xl text-slate-800">Mattina in Spiaggia</h3>
+                    </div>
+                    <div class="mb-5 flex justify-between items-start">
+                        <div>
+                            <span class="text-[10px] uppercase font-extrabold tracking-widest text-brand block mb-1">Destinazione</span>
+                            <p class="text-xl font-bold text-slate-900">Torre dell'Orso</p>
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+Torre+dell+Orso" target="_blank" class="w-10 h-10 bg-brand-light text-brand rounded-full flex items-center justify-center hover:bg-brand hover:text-white transition shadow-sm active:scale-90">
+                            <i class="fa-solid fa-location-arrow"></i>
+                        </a>
+                    </div>
+                    <div class="bg-amber-50 p-4 rounded-2xl shadow-sm border border-amber-100 flex gap-4">
+                        <i class="fa-solid fa-clock text-2xl text-amber-500"></i>
+                        <div>
+                            <span class="text-[10px] uppercase font-bold tracking-wider text-amber-600 block mb-1">Strategia Parcheggio</span>
+                            <p class="text-sm text-slate-800 leading-snug">Grandi parcheggi privati all'ingresso del paese. <strong class="text-amber-600">Entro le 8:30</strong> per evitare code.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 bg-gradient-to-b from-white to-indigo-50/30">
+                    <div class="flex items-center text-indigo-800 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center mr-3 shadow-inner">
+                            <i class="fa-solid fa-moon text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-xl text-slate-800">Sera nel Borgo</h3>
+                    </div>
+                    <div class="mb-5 flex justify-between items-start">
+                        <div>
+                            <span class="text-[10px] uppercase font-extrabold tracking-widest text-indigo-600 block mb-1">Destinazione</span>
+                            <p class="text-xl font-bold text-slate-900">Specchia</p>
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Centro+Storico+Specchia" target="_blank" class="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-full flex items-center justify-center hover:bg-indigo-600 hover:text-white transition shadow-sm active:scale-90">
+                            <i class="fa-solid fa-location-arrow"></i>
+                        </a>
+                    </div>
+                    <div class="bg-emerald-50 p-4 rounded-2xl shadow-sm border border-emerald-100 flex gap-4">
+                        <i class="fa-solid fa-square-parking text-2xl text-emerald-500"></i>
+                        <div>
+                            <span class="text-[10px] uppercase font-bold tracking-wider text-emerald-600 block mb-1">Dove Parcheggiare</span>
+                            <p class="text-sm text-slate-700 leading-snug">Ampio piazzale sterrato subito fuori dalle mura <span class="font-bold text-emerald-600 bg-white px-1 rounded shadow-sm">100% Gratis</span>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Giorno 5 -->
+        <article id="giorno5" class="bg-white rounded-3xl shadow-xl shadow-slate-200/50 overflow-hidden border border-slate-100 scroll-mt-24">
+            <div class="bg-slate-50 border-b border-slate-100 px-6 py-4 flex justify-between items-center">
+                <h2 class="text-2xl font-serif font-bold text-slate-800">
+                    Giorno 5 <span class="text-base font-sans font-normal text-slate-500 ml-2">| 21 Agosto</span>
+                </h2>
+            </div>
+            <div class="grid md:grid-cols-2">
+                <div class="p-6 md:border-r border-slate-100 bg-gradient-to-b from-white to-sky-50/30">
+                    <div class="flex items-center text-accent mb-4">
+                        <div class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center mr-3 shadow-inner">
+                            <i class="fa-solid fa-sun text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-xl text-slate-800">Mattina in Spiaggia</h3>
+                    </div>
+                    <div class="mb-5 flex justify-between items-start">
+                        <div>
+                            <span class="text-[10px] uppercase font-extrabold tracking-widest text-brand block mb-1">Destinazione</span>
+                            <p class="text-xl font-bold text-slate-900">Lido Marini</p>
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Spiaggia+Lido+Marini" target="_blank" class="w-10 h-10 bg-brand-light text-brand rounded-full flex items-center justify-center hover:bg-brand hover:text-white transition shadow-sm active:scale-90">
+                            <i class="fa-solid fa-location-arrow"></i>
+                        </a>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex gap-4">
+                        <i class="fa-solid fa-square-parking text-2xl text-slate-400"></i>
+                        <div>
+                            <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1">Dove Parcheggiare</span>
+                            <p class="text-sm text-slate-700 leading-snug">Strisce blu o lidi direttamente sui viali asfaltati vicino alla riva.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 bg-gradient-to-b from-white to-indigo-50/30">
+                    <div class="flex items-center text-indigo-800 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center mr-3 shadow-inner">
+                            <i class="fa-solid fa-moon text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-xl text-slate-800">Sera nel Borgo</h3>
+                    </div>
+                    <div class="mb-5 flex justify-between items-start">
+                        <div>
+                            <span class="text-[10px] uppercase font-extrabold tracking-widest text-indigo-600 block mb-1">Destinazione</span>
+                            <p class="text-xl font-bold text-slate-900">Tricase Porto</p>
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Tricase+Porto" target="_blank" class="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-full flex items-center justify-center hover:bg-indigo-600 hover:text-white transition shadow-sm active:scale-90">
+                            <i class="fa-solid fa-location-arrow"></i>
+                        </a>
+                    </div>
+                    <div class="bg-emerald-50 p-4 rounded-2xl shadow-sm border border-emerald-100 flex gap-4">
+                        <i class="fa-solid fa-square-parking text-2xl text-emerald-500"></i>
+                        <div>
+                            <span class="text-[10px] uppercase font-bold tracking-wider text-emerald-600 block mb-1">Dove Parcheggiare</span>
+                            <p class="text-sm text-slate-700 leading-snug">Strisce bianche lungo le banchine del porto e nelle vie superiori <span class="font-bold text-emerald-600 bg-white px-1 rounded shadow-sm">Gratis</span>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Feature Extra: Checklist Zaino Mare -->
+        <div class="bg-slate-800 text-white rounded-3xl p-6 md:p-8 shadow-2xl mt-12 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-5 rounded-full -mr-10 -mt-10"></div>
+            <div class="flex items-center gap-3 mb-6 relative z-10">
+                <i class="fa-solid fa-backpack text-2xl text-accent"></i>
+                <h3 class="text-2xl font-serif font-bold">Zaino per il Mare</h3>
+                <span class="text-xs bg-white/20 px-2 py-1 rounded ml-auto">Si salva sul telefono</span>
+            </div>
+            
+            <div class="space-y-3 relative z-10" id="checklist">
+                <!-- Generato da JS -->
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-16 text-center pb-8 text-slate-400 text-sm font-light">
+        <p><i class="fa-solid fa-heart text-red-400 mr-1 animate-pulse"></i> Creato apposta per il tuo viaggio</p>
+    </footer>
+
+    <!-- Script Logica App -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            /* --- LOGICA COUNTDOWN --- */
+            // Imposta la data al 17 Agosto 2026 ore 00:00
+            const countDownDate = new Date("Aug 17, 2026 00:00:00").getTime();
+
+            const x = setInterval(function() {
+                const now = new Date().getTime();
+                const distance = countDownDate - now;
+
+                if (distance < 0) {
+                    clearInterval(x);
+                    document.getElementById("countdown").innerHTML = "<div class='text-2xl font-bold text-brand'>BUON VIAGGIO! ✈️</div>";
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+                document.getElementById("cd-days").innerText = days.toString().padStart(2, '0');
+                document.getElementById("cd-hours").innerText = hours.toString().padStart(2, '0');
+                document.getElementById("cd-mins").innerText = minutes.toString().padStart(2, '0');
+            }, 1000);
+
+
+            /* --- LOGICA CHECKLIST INTERATTIVA (LocalStorage) --- */
+            const items = [
+                { id: "chk1", label: "Crema Solare 50+" },
+                { id: "chk2", label: "Scarpette da scoglio (per Marina Serra)" },
+                { id: "chk3", label: "Occhiali da sole" },
+                { id: "chk4", label: "Powerbank (tanta batteria per navigatore!)" },
+                { id: "chk5", label: "Borraccia termica" }
+            ];
+
+            const checklistContainer = document.getElementById('checklist');
+
+            // Carica lo stato salvato
+            const savedState = JSON.parse(localStorage.getItem('pugliaChecklist')) || {};
+
+            items.forEach(item => {
+                const isChecked = savedState[item.id] ? 'checked' : '';
+                const lineThrough = isChecked ? 'line-through text-slate-400' : '';
+                
+                const html = `
+                    <label class="flex items-center gap-4 p-3 rounded-xl bg-slate-700/50 hover:bg-slate-700 cursor-pointer transition border border-slate-600/50">
+                        <input type="checkbox" id="${item.id}" class="w-5 h-5 rounded border-slate-500 text-brand focus:ring-brand accent-brand cursor-pointer" ${isChecked}>
+                        <span class="text-base select-none transition-all duration-200 ${lineThrough}" id="label-${item.id}">${item.label}</span>
+                    </label>
+                `;
+                checklistContainer.insertAdjacentHTML('beforeend', html);
+
+                // Aggiungi event listener
+                document.getElementById(item.id).addEventListener('change', function(e) {
+                    const label = document.getElementById(`label-${item.id}`);
+                    
+                    // Salva in local storage
+                    savedState[item.id] = e.target.checked;
+                    localStorage.setItem('pugliaChecklist', JSON.stringify(savedState));
+
+                    // Applica stile sbarrato
+                    if (e.target.checked) {
+                        label.classList.add('line-through', 'text-slate-400');
+                    } else {
+                        label.classList.remove('line-through', 'text-slate-400');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
